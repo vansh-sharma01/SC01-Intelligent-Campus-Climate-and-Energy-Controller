@@ -1,0 +1,37 @@
+SC01 Step 7 fresh-environment check (Linux sandbox, run by Claude AI under the team leader's direction)
+Date (UTC): 2026-11-29 12:27:34
+Branch: step-7-final-documentation   Base commit (code under test): 19e5d2c
+Working tree before check: 1 changed files
+
+$ python --version
+Python 3.11.18
+
+$ python -m pip install -r requirements-product-v1.txt   (new virtual environment, completed without errors)
+
+$ python -m pip check
+No broken requirements found.
+
+$ python -m pip list (direct dependencies)
+matplotlib                3.9.4
+numpy                     2.0.2
+pandas                    2.3.3
+streamlit                 1.50.0
+
+$ python -m unittest discover -s src -p "test_*.py"
+2026-11-29 12:27:44.568 No runtime found, using MemoryCacheStorageManager
+.....
+----------------------------------------------------------------------
+Ran 95 tests in 7.178s
+
+OK
+
+$ python src/check_product_consistency.py  (run on a temporary copy so tracked evidence is not overwritten)
+Python 3.11.18 | pandas 2.3.3 | numpy 2.0.2
+Part A  layer vs direct controllers : 45/45 match -> PASS
+Part B  layer vs saved Step 7 file  : 30000 comparisons, 30000 exact, 0 differ by <=0.01 cooling, 0 fan/action mismatches -> PASS
+Saved: results/product_v1/consistency_cases.csv, consistency_summary.json
+
+$ python -m streamlit run app/app.py --server.headless true --server.port 8597   (temporary copy; server stopped after the check)
+Health endpoint /_stcore/health returned: ok
+Root page HTTP status: 200
+Note: this is a start-up check only. Browser interaction (inputs, invalid values, CSV) was tested in Step 6 (docs/STEP-6.md); it was not repeated here.

@@ -397,6 +397,13 @@ These findings demonstrate differences in simulated controller behaviour. Furthe
 - Scenario coverage with the current controller: `src/run_step6_scenario_coverage.py`
 - Scripted checks of the running application (Playwright and Chrome): `src/run_step6_browser_checks.py` and `src/run_step6_resource_tests.py`
 
+**Final documentation (Step 7)**
+
+- Step 7 milestone record: `docs/STEP-7.md`
+- Presentation (8 slides): `presentation/project_presentation.pptx` and `presentation/project_presentation.pdf`
+- Fresh-environment check on Linux (new virtual environment, Python 3.11.18): `docs/evidence/step7/fresh_check_linux.txt`
+- Quick-start run instructions: the "Quick Start for Reviewers" section of `README.md`
+
 ## 12. Team Member Contributions
 
 The project was completed under the leadership and primary implementation responsibility of the team leader. The responsibilities and contributions of each team member are documented below.

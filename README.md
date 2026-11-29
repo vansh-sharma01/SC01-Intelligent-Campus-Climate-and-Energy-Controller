@@ -1,5 +1,44 @@
 # Intelligent Campus Climate and Energy Controller
 
+## Quick Start for Reviewers
+
+**Review branch:** `step-7-final-documentation`. Its code is unchanged from `step-6-testing` (commit `19e5d2c`); it adds the Step 7 documents and presentation only.
+
+**Environment:** tested with Python 3.11.18 (Linux, new virtual environment). The unit tests also passed on Python 3.13.18 (Linux) and Python 3.9.6 (Mac). Dependencies are pinned in `requirements.txt` and included by `requirements-product-v1.txt`: Streamlit 1.50.0, pandas 2.3.3, NumPy 2.0.2 and Matplotlib 3.9.4.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-product-v1.txt
+python -m pip check
+python -m streamlit run app/app.py
+```
+
+Open http://localhost:8501.
+
+**First action and expected result:** the form opens with the example room (temperature 25 °C, humidity 55 %, occupancy 50 people, tariff medium). Choose **Compare all three controllers** and press **Compare Controllers**. Expected: Baseline 50.00 % cooling / medium fan / normal; Fuzzy 55.00 % / medium / normal; GA-optimised Fuzzy 31.41 % / medium / normal. The "Simulation only" notice is shown. **Invalid example:** enter temperature 46; the app shows "Temperature: 46 °C is outside the valid range 18-45 °C." and no recommendation.
+
+**Run the tests:**
+
+```bash
+python -m unittest discover -s src -p "test_*.py" -v
+python src/check_product_consistency.py
+```
+
+The first command runs 95 tests. The second rewrites the files in `results/product_v1/`; run it in a temporary copy of the repository if you want to keep the saved evidence unchanged.
+
+**Evidence and documents:**
+
+| What | Where |
+|---|---|
+| Final report | `report/final_report.md` (and `report/final_report.pdf`) |
+| Presentation (8 slides) | `presentation/project_presentation.pptx` and `.pdf` |
+| Step 7 record | `docs/STEP-7.md` |
+| Fresh-environment check (Linux) | `docs/evidence/step7/fresh_check_linux.txt` |
+| Step 6 test plan, results and failures | `docs/STEP-6.md`, `docs/evidence/step6/` |
+
+This is a synthetic simulation and recommendation tool. It is not connected to real HVAC equipment, and no energy savings or comfort improvement have been measured. The public Streamlit link runs the earlier dashboard from `step-6-evaluation`, not Product V1 (see section 13).
+
 ## 1. Project Overview
 
 The Intelligent Campus Climate and Energy Controller is a Soft Computing project that simulates climate-control decisions for campus rooms using temperature, humidity, occupancy, and electricity-tariff information.
@@ -421,7 +460,7 @@ Before final submission, confirm the following requirements with the official SC
 
 - [ ] Confirm whether additional Product V1 demonstration evidence is required.
 - [ ] Decide whether Product V1 must be deployed publicly; the repository has no evidence that it is.
-- [ ] Commit and push the Step 6 updates to the final report, presentation and README after team review.
+- [x] Step 6 updates to the final report, presentation and README committed and pushed (commit `19e5d2c`, branch `step-6-testing`).
 - [ ] Confirm whether a demonstration video, viva materials, or any other deliverable is explicitly required.
 - [ ] Check that the final submission follows the prescribed naming, format, and submission procedure.
 

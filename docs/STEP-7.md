@@ -1,0 +1,83 @@
+# STEP-7: Final report, run instructions and demonstration preparation
+
+- Project: SC01 Intelligent Campus Climate and Energy Controller
+- Registered team name: **TEAM ALGORITHM**
+- Team leader: Vansh Sharma
+- Repository: https://github.com/vansh-sharma01/SC01-Intelligent-Campus-Climate-and-Energy-Controller
+- Branch for this step: `step-7-final-documentation`
+- Code under test: commit `19e5d2c` (branch `step-6-testing`). Step 7 adds documents, a presentation and one evidence file only; no application code, test, dataset or earlier evidence file was changed. The commit that adds this file can be found with `git log -1 --oneline -- docs/STEP-7.md`.
+- Nature of the project: a **synthetic simulation and recommendation tool**. It is not connected to real HVAC equipment. No energy savings, comfort improvement or real campus control have been measured or claimed.
+
+## 1. Feedback and action list
+
+Status values: **Closed** (done, with evidence), **Open** (limitation that remains), **Recorded** (nothing further can be done).
+
+| # | Source | Gap or required action | Action and evidence | Status |
+|---|---|---|---|---|
+| 1 | Steps 1-4 (Provisional Acceptance 8.5/10, recorded in `docs/STEP-5.md` section 13) | Compare the fuzzy controller with the fixed-rule baseline on identical scenarios | Same 10,000 synthetic scenarios for all three controllers: `results/step7/three_controller_comparison.csv`; report section 6 | Closed |
+| 2 | Steps 1-4 | Boundary and invalid-input testing | Input validation in `src/product_inference.py`; 95 unit tests; 72 scripted checks including boundary and invalid cases: `docs/STEP-6.md`, `docs/evidence/step6/` | Closed |
+| 3 | Steps 1-4 | Independently justified comfort and energy measures, or a validated simulation | Not done. The outputs are simulated control recommendations; this is stated as a limitation in the report (sections 6, 9), the README and the presentation | **Open** |
+| 4 | Steps 1-4 | Document team contributions and update the report | Report section 12 lists only contributions that can be substantiated; AI assistance is disclosed in the report and in `docs/STEP-5.md` and `docs/STEP-6.md` | Closed |
+| 5 | Step 5 portal feedback | Not available to the author of this record | **The team should add the Step 5 feedback and its actions here before submitting.** | **To add** |
+| 6 | Step 6 (Accepted 8.5/10; content 9.5/10) | Retain the failure and retest records | Kept unchanged: `docs/evidence/step6/*_BEFORE_FIX*`, `terminal-browser-checks-BEFORE_FIX.txt`, `terminal-resource-tests-BEFORE_FIX.txt`, `terminal-fix-regression-tests.txt`; report section 8.5 | Closed |
+| 7 | Step 6 | Proceed to the final report | `report/final_report.md` updated with Product V1 and Step 6 results; `report/final_report.pdf`; 8-slide `presentation/project_presentation.pptx` and `.pdf` | Closed |
+| 8 | Step 6 | Results concern a simulated controller, not measured comfort or electricity savings | Stated throughout; cannot be closed without real building data | **Open** |
+| 9 | Step 6 | Late deduction of 1 mark (submitted 23 Nov 2026, due 22 Nov 2026) | Nothing further can be done | Recorded |
+
+Other open issues, recorded in `docs/STEP-5.md` section 14: (a) one fuzzy cooling value (scenario SC07972) is 85.62 instead of 85.63 on Python 3.12+; (b) `src/validate_data.py` accepts humidity 0-100 while Product V1 enforces 20-100; (c) `save` is never produced; (d) the baseline ignores occupancy except when it is 0; (e) the public Streamlit link runs the earlier dashboard from `step-6-evaluation`, not Product V1.
+
+## 2. Final files
+
+| File | Purpose |
+|---|---|
+| `report/final_report.md` and `report/final_report.pdf` | Final technical report |
+| `presentation/project_presentation.pptx` and `.pdf` | 8-slide presentation (slides: title, problem, data and inputs/outputs, method, mean cooling, fan levels, app and tests, conclusion and contributions) |
+| `README.md` ("Quick Start for Reviewers") | Environment, install, launch, example input and expected output, tests, evidence paths |
+| `docs/STEP-6.md`, `docs/evidence/step6/` | Step 6 test plan, results, failures, fixes and evidence |
+| `docs/evidence/step7/fresh_check_linux.txt` | Fresh-environment check recorded for this step |
+| `docs/SC01_Final_Presentation_Updated.pptx` | Earlier 13-slide deck, kept for reference; the 8-slide deck above is the one to submit |
+
+## 3. Fresh-environment check (actual results)
+
+Run by Claude AI on a Linux sandbox, under the team leader's direction, from a fresh clone of commit `19e5d2c` and a new virtual environment. Full output: `docs/evidence/step7/fresh_check_linux.txt`.
+
+| Check | Result |
+|---|---|
+| Python | 3.11.18 |
+| `python -m pip install -r requirements-product-v1.txt` | Completed without errors |
+| `python -m pip check` | No broken requirements found |
+| Direct dependencies | Streamlit 1.50.0, pandas 2.3.3, NumPy 2.0.2, Matplotlib 3.9.4 |
+| `python -m unittest discover -s src -p "test_*.py"` | Ran 95 tests, OK |
+| `python src/check_product_consistency.py` (temporary copy) | 45/45 interface vs direct controller matches; 30,000/30,000 saved-prediction matches (0 fan or energy-action mismatches) |
+| `python -m streamlit run app/app.py --server.headless true` (temporary copy) | `/_stcore/health` returned `ok`; page returned HTTP 200 |
+
+Not repeated in Step 7: browser interaction (the NORMAL comparison, temperature 46 error, CSV download) and the Mac run. Those results are the Step 6 results in `docs/STEP-6.md` (N04, I01, N05 and M01-M07).
+
+## 4. Rehearsal record
+
+**NOT RUN.** No rehearsal has been recorded yet. The team should rehearse once on a real machine and fill in the observed column below before submitting, keeping the wording factual.
+
+| Case | Steps | Expected (from Step 6) | Observed | Status |
+|---|---|---|---|---|
+| Normal use | Defaults (25 °C, 55 %, 50 people, medium); Compare all three controllers | Baseline 50.00 % / medium / normal; Fuzzy 55.00 % / medium / normal; GA-optimised Fuzzy 31.41 % / medium / normal; "Simulation only" notice | _not recorded_ | NOT RUN |
+| Invalid input | Temperature 46 | "Temperature: 46 °C is outside the valid range 18-45 °C." and no recommendation | _not recorded_ | NOT RUN |
+| Baseline comparison | Explain the 10,000-scenario results (slides 5-6) | Mean cooling 62.23 % / 70.72 % / 47.60 %; energy-action labels identical | _not recorded_ | NOT RUN |
+| Limitation | Explain what is not shown | No measured savings or comfort; synthetic data only | _not recorded_ | NOT RUN |
+
+## 5. Contributions
+
+These statements repeat report section 12 and add no new claims.
+
+| Person or tool | Contribution |
+|---|---|
+| Vansh Sharma (Team Leader) | Carried out the project work as described in report section 12; directed the Step 6 testing and ran the Mac checks M01-M07 |
+| Manshi Tiwari, Lakshya Sharma, Akash Dubey | No specific technical or documentation contribution was recorded or could be independently evidenced for this submission |
+| Claude AI (disclosed AI assistance) | Under the team leader's direction: Product V1 implementation and documentation (Step 5), Step 6 test plan, scripts and Linux runs, the final report, README and presentation updates, and the Step 7 fresh-environment check. Review and verification of results remained with the team leader |
+
+## 6. Remaining limitations and actions
+
+- The Step 5 feedback row (table above) and the rehearsal observations (section 4) are not filled in.
+- The public Streamlit link runs the earlier dashboard, not Product V1. The report, README and presentation say so.
+- Mac M04-M07 are written notes, not screenshots.
+- Each member's ability to explain the whole workflow has not been assessed in this record.
+- Portal submission and any faculty comments are to be recorded by the team leader after they exist. No faculty approval is claimed.
