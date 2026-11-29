@@ -283,16 +283,20 @@ streamlit run app/app.py
 
 The dashboard provides interactive scenario inputs, including temperature, humidity, occupancy, and tariff level, and displays controller recommendations.
 
+On the branches `step-5-product-v1` and `step-6-testing`, `app/app.py` is the **Product V1** dashboard, which adds validated inputs, a comparison of all three controllers, a consistency check and CSV download. It is described in section 22 and tested in section 23. The version on branch `step-6-evaluation` is the earlier dashboard.
+
 ### Public Deployment
 
-The application is deployed on Streamlit Community Cloud and has been opened and tested through its public URL.
+The earlier dashboard (branch `step-6-evaluation`) is deployed on Streamlit Community Cloud and was opened and tested through its public URL.
 
 - **Live app:** https://sc01-intelligent-campus-climate-and-energy-controller-bguednbl.streamlit.app/
 - **Deployment branch:** `step-6-evaluation`
 - **Entry-point file:** `app/app.py`
 - **Dependencies:** Installed from the repository's `requirements.txt`.
 
-The public app was verified in a browser on 12 October 2026. Recheck the live URL before the final presentation.
+The public app was verified in a browser on 12 October 2026. That verification was not repeated when this section was updated, so recheck the live URL before the final presentation.
+
+**Deployed branch versus Product V1:** `step-6-evaluation` does not contain Product V1 (commit `c06d85b`, branch `step-5-product-v1`) or the Step 6 testing work (commit `0194a7e`, branch `step-6-testing`). The repository contains no evidence that Product V1 is publicly deployed, and this README does not claim it. Product V1 was demonstrated locally (section 22).
 
 The dashboard is a simulation interface. It is not connected to physical HVAC equipment and does not directly control a real building.
 
@@ -393,7 +397,9 @@ Implemented in the repository:
 - Comparative evaluation metrics.
 - Scenario-coverage artifacts.
 - Visualization generation.
-- Streamlit dashboard.
+- Streamlit dashboard (earlier version, deployed from `step-6-evaluation`).
+- Product V1: validated Streamlit dashboard and inference layer (section 22; branch `step-5-product-v1`, included in `step-6-testing`). It has been run locally; no public deployment of Product V1 is recorded.
+- Step 6 testing and validation of Product V1: 95 unit tests, scripted Linux checks, manual Mac checks and failure/retest records (section 23; branch `step-6-testing`).
 
 The implementation status above describes repository components. It does not mean every academic requirement has been verified or every submission deliverable has been completed.
 
@@ -406,13 +412,16 @@ The following items have been completed based on the repository artifacts and ch
 - [x] Genetic-algorithm tuning, fitness-history repeatability, and saved best parameters reviewed.
 - [x] Three-controller comparison and evaluation artifacts generated and reviewed.
 - [x] Boundary and input-validation checks performed; relevant automated tests passed.
-- [x] Product V1 sketch and Product V2 dashboard artifacts included in the repository.
-- [x] Product V2 deployed publicly and browser-tested.
+- [x] Product V1 sketch and Streamlit dashboard artifacts included in the repository.
+- [x] Earlier dashboard (branch `step-6-evaluation`) deployed publicly and browser-tested on 12 October 2026; not re-verified for this update.
+- [x] Product V1 implemented, validated and tested (Steps 5 and 6) on branch `step-6-testing`; this is not a claim that Product V1 is publicly deployed.
 - [x] Final report, presentation, and dashboard evidence committed and pushed.
 
 Before final submission, confirm the following requirements with the official SC01 roadmap and faculty instructions:
 
 - [ ] Confirm whether additional Product V1 demonstration evidence is required.
+- [ ] Decide whether Product V1 must be deployed publicly; the repository has no evidence that it is.
+- [ ] Commit and push the Step 6 updates to the final report, presentation and README after team review.
 - [ ] Confirm whether a demonstration video, viva materials, or any other deliverable is explicitly required.
 - [ ] Check that the final submission follows the prescribed naming, format, and submission procedure.
 
@@ -534,7 +543,7 @@ python -m unittest discover -s src -p "test_*.py" -v
 python src/check_product_consistency.py
 ```
 
-The suite has 62 tests (11 existing, 39 inference-layer, 12 interface). Results and consistency checks are recorded in `docs/STEP-5.md`. Note: on Python 3.12+ one fuzzy cooling value (scenario SC07972) rounds to 85.62 instead of 85.63; see the report.
+The suite had 62 tests at the end of Step 5 (11 existing, 39 inference-layer, 12 interface); on `step-6-testing` it has 95 (section 23). Results and consistency checks are recorded in `docs/STEP-5.md`. Note: on Python 3.12+ one fuzzy cooling value (scenario SC07972) rounds to 85.62 instead of 85.63; see the report.
 
 ### Screenshots
 

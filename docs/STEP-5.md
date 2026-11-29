@@ -249,3 +249,5 @@ Product V1 also adds field-specific validation messages, controller-output check
 | **Manshi Tiwari** | Team member. No specific technical deliverable could be independently attributed for this submission. | No individual technical contribution independently evidenced in the repository records reviewed for this report. |
 | **Lakshya Sharma** | Team member. No specific technical deliverable could be independently attributed for this submission. | No individual technical contribution independently evidenced in the repository records reviewed for this report. |
 | **Akash Dubey** | Team member. No specific technical deliverable could be independently attributed for this submission. | No individual technical contribution independently evidenced in the repository records reviewed for this report. |
+
+**AI assistance:** Claude, an AI assistant, assisted under the team leader's direction with implementing and documenting Product V1 (inference layer, interface, tests and this report). Review of the code and results and verification of the recorded evidence remained under the team leader's direction. This does not change the individual contributions listed above.
