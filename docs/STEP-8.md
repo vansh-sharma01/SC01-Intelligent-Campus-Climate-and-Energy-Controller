@@ -32,7 +32,7 @@ Run on 5 December 2026 (UTC) from a fresh clone of the published branch `step-8-
 | Same script, interface layer vs saved 10,000-scenario results (30,000 comparisons) | 30,000 exact; 0 fan or energy-action mismatches | 29,999 exact; 1 cooling value differs by 0.01 (scenario SC07972: 85.62 vs saved 85.63); 0 fan or energy-action mismatches |
 | `python -m streamlit run app/app.py --server.headless true` (temporary copy) | `/_stcore/health` returned `ok`; page returned HTTP 200 | not run |
 
-The one 0.01 difference is the documented Python-version rounding edge (`docs/STEP-5.md` section 14). The saved results were not edited to hide it. Browser interaction was last run on the same code in Step 7: 34/34 scripted browser rows passed (`docs/evidence/step7/browser/`). It was not repeated in Step 8.
+The one 0.01 difference is the documented Python-version rounding edge (`docs/STEP-5.md` section 14). The saved results were not edited to hide it. The checksums in that file belong to commit `b99d256`. After that run only documentation and the deck changed (the Mac record, the deployed-link wording in the README, report, slide 8 and this file); no application code, data or saved result changed. Browser interaction was last run on the same code in Step 7: 34/34 scripted browser rows passed (`docs/evidence/step7/browser/`). It was not repeated in Step 8.
 
 ### 2.2 Team leader's Mac, final run
 
@@ -102,7 +102,8 @@ AI assistance (disclosed): Claude AI, under the team leader's direction, helped 
 | Earlier records | `docs/STEP-5.md`, `docs/STEP-7.md` |
 | Earlier 13-slide deck, kept for reference only | `docs/SC01_Final_Presentation_Updated.pptx` |
 
-Public interface link for the portal: _to be added_ (the existing public Streamlit link runs the earlier dashboard from `step-6-evaluation`, not Product V1).
+Public interface link for the portal (Product V1): https://sc01-intelligent-campus-climate-and-energy-controller-j5jq3e8d.streamlit.app/
+Deployed on Streamlit Community Cloud from branch `step-8-final-demo`, main file `app/app.py`, dependencies from `requirements.txt`. The team leader reported on 5 December 2026 that it opens Product V1 with the "Simulation only" notice and that temperature 46 shows the out-of-range message and no recommendation. This was not machine-tested by Claude AI (its web tool could not reach the site) and is not part of the checks in section 2.1. Streamlit may put the app to sleep when unused. The older link (https://sc01-intelligent-campus-climate-and-energy-controller-bguednbl.streamlit.app/) still runs the earlier dashboard from `step-6-evaluation`.
 
 ## 7. Known limitations (kept open)
 
@@ -112,6 +113,6 @@ Public interface link for the portal: _to be added_ (the existing public Streaml
 - `src/validate_data.py` accepts humidity 0-100 %; Product V1 enforces 20-100 %.
 - The output `save` is defined but never produced; the energy action is `normal` or `avoid_peak`.
 - The baseline ignores occupancy except when it is 0.
-- The public Streamlit link runs the earlier dashboard unless a Product V1 app is deployed and recorded in section 6.
+- The Product V1 public link depends on Streamlit Community Cloud staying available and can be asleep on first visit. Its working state was reported by the team leader on 5 December 2026 and not independently checked. The older public link runs the earlier dashboard, not Product V1.
 - Three of the four members have no recorded contribution in the report; see section 4.
 - No faculty feedback has been received for Step 8.

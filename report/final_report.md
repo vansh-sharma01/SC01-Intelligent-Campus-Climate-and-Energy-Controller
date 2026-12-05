@@ -231,14 +231,18 @@ To launch the application locally from the repository root, run:
 python -m streamlit run app/app.py
 ```
 
-Product V1 uses the project's pinned dependencies (`requirements-product-v1.txt` includes `requirements.txt`; Streamlit 1.50.0). The application was previously reported as deployed and browser-tested on 12 October 2026. Deployment availability should be checked before presenting the project.
+Product V1 uses the project's pinned dependencies (`requirements-product-v1.txt` includes `requirements.txt`; Streamlit 1.50.0).
 
-- **Live application:** https://sc01-intelligent-campus-climate-and-energy-controller-bguednbl.streamlit.app/
-- **Deployment branch:** `step-6-evaluation`
+**Product V1 (deployed in Step 8):**
+
+- **Live application:** https://sc01-intelligent-campus-climate-and-energy-controller-j5jq3e8d.streamlit.app/
+- **Deployment branch:** `step-8-final-demo`
 - **Entry point:** `app/app.py`
 - **Dependencies:** `requirements.txt`
 
-The deployment is recorded as using the branch `step-6-evaluation`. That branch does not contain Product V1 (commit `c06d85b`, on `step-5-product-v1`) or the Step 6 testing work (commit `0194a7e`, on `step-6-testing`). The repository contains no evidence that the latest Product V1 or Step 6 dashboard is publicly deployed, so this report does not claim it. The availability and branch configuration of the live deployment were not re-verified while preparing this report.
+The team leader reported on 5 December 2026 that this link opens Product V1 with the "Simulation only" notice and that temperature 46 shows the out-of-range message with no recommendation. The authors of this report did not independently re-check it.
+
+**Earlier dashboard:** a separate, earlier deployment (https://sc01-intelligent-campus-climate-and-energy-controller-bguednbl.streamlit.app/, branch `step-6-evaluation`) was reported as deployed and browser-tested on 12 October 2026. That branch does not contain Product V1 (commit `c06d85b`, on `step-5-product-v1`) or the Step 6 testing work (commit `0194a7e`, on `step-6-testing`), and its availability was not re-verified for this report.
 
 ## 8. Validation and Reproducibility
 
@@ -337,7 +341,7 @@ The project has several limitations:
 10. The Linux browser checks are scripted (Playwright and Chrome). The Mac browser checks were performed by hand and are recorded as written observations, not screenshots.
 11. The saved GA parameters are read once per server process, so the application must be restarted after resource files are changed. "Compare all three controllers" fails as a whole, without partial results, when the GA file is missing or invalid.
 12. The `save` energy action is defined in the schema but is not produced by any controller, and the batch validator (`src/validate_data.py`) accepts humidity from 0 to 100% while Product V1 enforces 20 to 100%.
-13. The live deployment is recorded as using the branch `step-6-evaluation`, which does not contain Product V1 or the Step 6 work; its availability was not re-verified for this report.
+13. Product V1 is deployed from the branch `step-8-final-demo`; its availability was reported by the team leader on 5 December 2026 and not independently re-checked. The older public link runs the earlier dashboard from `step-6-evaluation`, which does not contain Product V1 or the Step 6 work.
 
 Future work could include collecting measured building data, validating the controller against established comfort standards, developing a physical energy-consumption model, expanding stress testing, and conducting systematic user evaluation.
 

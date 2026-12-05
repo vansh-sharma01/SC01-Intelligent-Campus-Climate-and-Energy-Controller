@@ -37,7 +37,7 @@ The first command runs 95 tests. The second rewrites the files in `results/produ
 | Fresh-environment check (Linux) | `docs/evidence/step7/fresh_check_linux.txt` |
 | Step 6 test plan, results and failures | `docs/STEP-6.md`, `docs/evidence/step6/` |
 
-This is a synthetic simulation and recommendation tool. It is not connected to real HVAC equipment, and no energy savings or comfort improvement have been measured. The public Streamlit link runs the earlier dashboard from `step-6-evaluation`, not Product V1 (see section 13).
+This is a synthetic simulation and recommendation tool. It is not connected to real HVAC equipment, and no energy savings or comfort improvement have been measured. Product V1 is deployed publicly from the branch `step-8-final-demo` (link in section 13). The older public Streamlit link still runs the earlier dashboard from `step-6-evaluation`.
 
 ## 1. Project Overview
 
@@ -326,16 +326,21 @@ On the branches `step-5-product-v1` and `step-6-testing`, `app/app.py` is the **
 
 ### Public Deployment
 
-The earlier dashboard (branch `step-6-evaluation`) is deployed on Streamlit Community Cloud and was opened and tested through its public URL.
+**Product V1 (Step 8).** Deployed on Streamlit Community Cloud from the branch `step-8-final-demo`.
 
-- **Live app:** https://sc01-intelligent-campus-climate-and-energy-controller-bguednbl.streamlit.app/
-- **Deployment branch:** `step-6-evaluation`
+- **Live app (Product V1):** https://sc01-intelligent-campus-climate-and-energy-controller-j5jq3e8d.streamlit.app/
+- **Deployment branch:** `step-8-final-demo`
 - **Entry-point file:** `app/app.py`
-- **Dependencies:** Installed from the repository's `requirements.txt`.
+- **Dependencies:** Installed from the repository's `requirements.txt` (Streamlit 1.50.0).
 
-The public app was verified in a browser on 12 October 2026. That verification was not repeated when this section was updated, so recheck the live URL before the final presentation.
+The team leader reported on 5 December 2026 that this link opens Product V1 with the "Simulation only" notice, and that temperature 46 gives the out-of-range message and no recommendation. This was not independently re-checked by the authors of this README. Streamlit can put an unused app to sleep, so the first visit may show a wake-up button; open the link before any presentation.
 
-**Deployed branch versus Product V1:** `step-6-evaluation` does not contain Product V1 (commit `c06d85b`, branch `step-5-product-v1`) or the Step 6 testing work (commit `0194a7e`, branch `step-6-testing`). The repository contains no evidence that Product V1 is publicly deployed, and this README does not claim it. Product V1 was demonstrated locally (section 22).
+**Earlier dashboard (not Product V1).** The earlier dashboard (branch `step-6-evaluation`) is deployed separately and was opened and tested through its public URL on 12 October 2026. That check was not repeated.
+
+- **Earlier app:** https://sc01-intelligent-campus-climate-and-energy-controller-bguednbl.streamlit.app/
+- **Deployment branch:** `step-6-evaluation`
+
+`step-6-evaluation` does not contain Product V1 (commit `c06d85b`, branch `step-5-product-v1`) or the Step 6 testing work (commit `0194a7e`, branch `step-6-testing`). Use the Product V1 link above for the demonstration. Product V1 was also demonstrated locally (section 22).
 
 The dashboard is a simulation interface. It is not connected to physical HVAC equipment and does not directly control a real building.
 
@@ -453,7 +458,8 @@ The following items have been completed based on the repository artifacts and ch
 - [x] Boundary and input-validation checks performed; relevant automated tests passed.
 - [x] Product V1 sketch and Streamlit dashboard artifacts included in the repository.
 - [x] Earlier dashboard (branch `step-6-evaluation`) deployed publicly and browser-tested on 12 October 2026; not re-verified for this update.
-- [x] Product V1 implemented, validated and tested (Steps 5 and 6) on branch `step-6-testing`; this is not a claim that Product V1 is publicly deployed.
+- [x] Product V1 implemented, validated and tested (Steps 5 and 6) on branch `step-6-testing`.
+- [x] Product V1 deployed publicly from branch `step-8-final-demo` and reported working by the team leader on 5 December 2026 (not independently re-checked).
 - [x] Final report, presentation, and dashboard evidence committed and pushed.
 
 Before final submission, confirm the following requirements with the official SC01 roadmap and faculty instructions:
