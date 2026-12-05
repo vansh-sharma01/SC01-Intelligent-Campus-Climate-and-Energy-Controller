@@ -50,35 +50,46 @@ The tests also print rule-coverage tables (the number of times each of the 11 ru
 
 ## 3. Demonstration record
 
-**Not yet held.** The table below lists the cases the team will show. The "Observed" column stays empty until the team has actually shown each case; nothing here is a result. Expected values come from `docs/STEP-6.md` and the Step 7 scripted run (`docs/evidence/step7/browser/browser_checks_log.json`).
+**Reported by the team leader on 5 December 2026; not independently evidenced.** The team leader recalls a local session on 29 November 2026 at about 2 p.m. with all four members present. No meeting record, message or screenshot has been supplied to confirm the date. Only the facts below were provided. The team leader did not provide the observed results of D1 to D4, the commit that was run, or any statement by Manshi Tiwari, Lakshya Sharma or Akash Dubey, so those cells stay unrecorded and nothing has been filled in on their behalf. Expected values come from `docs/STEP-6.md` and the Step 7 scripted run (`docs/evidence/step7/browser/browser_checks_log.json`). The final deployed version (section 6) was not covered by this session.
 
-- Date of the demonstration: _to be recorded_
-- Code commit demonstrated: _to be recorded_
-- Where it was run (local Mac, or the public link): _to be recorded_
-- People present: _to be recorded_
+- Date of the demonstration: 29 November 2026, about 2 p.m. (recalled by the team leader; not independently evidenced)
+- Code commit demonstrated: _not recorded_
+- Where it was run: local (reported by the team leader)
+- People present: all four members (Vansh Sharma, Manshi Tiwari, Lakshya Sharma, Akash Dubey), as reported by the team leader
 
 | # | Case | Steps | Expected | Observed | Status |
 |---|---|---|---|---|---|
-| D1 | Valid input and what the labels mean | Defaults (25 °C, 55 %, 50 people, medium tariff); choose "Compare all three controllers" | Baseline 50.00 % / medium / normal; Fuzzy 55.00 % / medium / normal; GA-optimised Fuzzy 31.41 % / medium / normal; "Simulation only" notice shown | _to be recorded_ | NOT RUN |
-| D2 | Invalid input | Change only the temperature to 46 | "Temperature: 46 °C is outside the valid range 18-45 °C."; no recommendation and no download button | _to be recorded_ | NOT RUN |
-| D3 | CSV download | Download the result of D1 and compare it with the screen | Documented header; 3 rows equal to the screen; notice present | _to be recorded_ | NOT RUN |
-| D4 | Comparison with the baseline | Explain the 10,000-scenario results (slides 5 and 6) | Mean cooling 62.23 % / 70.72 % / 47.60 % (baseline / fuzzy / GA-fuzzy); energy-action labels identical across the three | _to be recorded_ | NOT RUN |
-| D5 | One improvement and one remaining weakness | Each member, using the project's actual results | See the points in the report (sections 6 and 9); the weakness must name a real limit, such as no measured savings or comfort | _to be recorded_ | NOT RUN |
+| D1 | Valid input and what the labels mean | Defaults (25 °C, 55 %, 50 people, medium tariff); choose "Compare all three controllers" | Baseline 50.00 % / medium / normal; Fuzzy 55.00 % / medium / normal; GA-optimised Fuzzy 31.41 % / medium / normal; "Simulation only" notice shown | _not provided by the team leader_ | NOT RECORDED |
+| D2 | Invalid input | Change only the temperature to 46 | "Temperature: 46 °C is outside the valid range 18-45 °C."; no recommendation and no download button | _not provided by the team leader_ | NOT RECORDED |
+| D3 | CSV download | Download the result of D1 and compare it with the screen | Documented header; 3 rows equal to the screen; notice present | _not provided by the team leader_ | NOT RECORDED |
+| D4 | Comparison with the baseline | Explain the 10,000-scenario results (slides 5 and 6) | Mean cooling 62.23 % / 70.72 % / 47.60 % (baseline / fuzzy / GA-fuzzy); energy-action labels identical across the three | _not provided by the team leader_ | NOT RECORDED |
+| D5 | One improvement and one remaining weakness | Each member, using the project's actual results | See the points in the report (sections 6 and 9); the weakness must name a real limit, such as no measured savings or comfort | Presented by Vansh Sharma, per the team leader; the content was not provided | NOT RECORDED |
 
-Questions asked by reviewers or classmates and follow-up work: _to be recorded_.
+Questions asked by reviewers or classmates and follow-up work: _not provided_.
 
 If a case fails, the observation, the fix and the retest are recorded here and the original failure is kept.
 
 ## 4. Individual contributions and understanding
 
-Every member should be able to explain the complete workflow and the part they actually completed. A planned role is not finished work. Only facts that can be evidenced are written below; everything else stays "to be recorded".
+Every member should be able to explain the complete workflow and the part they actually completed. A planned role is not finished work. Only facts that were provided are written below. The team leader did not provide any statement from the other three members about their own work, design decisions or limits, so those cells say "not provided" and no work has been assigned to them.
 
 | Member | Completed work | Files or evidence | Part presented in the demo | One design decision | One failure or limit | Connection to the whole system |
 |---|---|---|---|---|---|---|
-| Vansh Sharma (Team Leader) | Carried out the project work as described in report section 12; directed the Step 6 testing; ran the Mac checks M01-M07 | `report/final_report.md` section 12; `docs/STEP-6.md` (M01-M07) | _to be recorded_ | _to be recorded_ | _to be recorded_ | _to be recorded_ |
-| Manshi Tiwari | No specific technical or documentation contribution has been recorded or independently evidenced for this submission | _to be recorded by the member_ | _to be recorded_ | _to be recorded_ | _to be recorded_ | _to be recorded_ |
-| Lakshya Sharma | No specific technical or documentation contribution has been recorded or independently evidenced for this submission | _to be recorded by the member_ | _to be recorded_ | _to be recorded_ | _to be recorded_ | _to be recorded_ |
-| Akash Dubey | No specific technical or documentation contribution has been recorded or independently evidenced for this submission | _to be recorded by the member_ | _to be recorded_ | _to be recorded_ | _to be recorded_ | _to be recorded_ |
+| Vansh Sharma (Team Leader) | Carried out the project work as described in report section 12; directed the Step 6 testing; ran the Mac checks M01-M07 | `report/final_report.md` section 12; `docs/STEP-6.md` (M01-M07) | Improvement and weakness (D5), per the team leader; the content was not provided | _not provided_ | _not provided_ | _not provided_ |
+| Manshi Tiwari | No specific technical or documentation contribution has been recorded or independently evidenced for this submission | _none provided_ | Present at the session, per the team leader; no part recorded | _not provided_ | _not provided_ | _not provided_ |
+| Lakshya Sharma | No specific technical or documentation contribution has been recorded or independently evidenced for this submission | _none provided_ | Present at the session, per the team leader; no part recorded | _not provided_ | _not provided_ | _not provided_ |
+| Akash Dubey | No specific technical or documentation contribution has been recorded or independently evidenced for this submission | _none provided_ | Present at the session, per the team leader; no part recorded | _not provided_ | _not provided_ | _not provided_ |
+
+### 4.1 Explanation responsibilities (stated by the team leader on 5 December 2026)
+
+These are the responsibilities the team leader gave for explaining the project in the demonstration and viva. They are responsibilities for understanding and explaining the project. They are not records of implementation or documentation work, and none has been independently evidenced. Where the table says "not provided", no statement was given.
+
+| Member | Stated responsibilities |
+| --- | --- |
+| Vansh Sharma | Overall project development and implementation; implementation of the three controllers; integration of the genetic algorithm and fuzzy logic; overall project documentation. AI assistance is disclosed separately. |
+| Manshi Tiwari | _not provided_ |
+| Lakshya Sharma | Understanding the project inputs and outputs; working with the simulation scenarios and data; comparing the results of the three controllers; explaining the cooling percentage and fan-level results. |
+| Akash Dubey | Understanding the Streamlit dashboard; explaining the application features; understanding input validation and CSV export. |
 
 AI assistance (disclosed): Claude AI, under the team leader's direction, helped with the Product V1 implementation and its documentation (Step 5), the Step 6 test plan, scripts and Linux runs, the final report, README and presentation updates, and the Step 7 and Step 8 fresh-environment checks. The checks above in section 2.1 were run by Claude AI, not by a team member by hand.
 
