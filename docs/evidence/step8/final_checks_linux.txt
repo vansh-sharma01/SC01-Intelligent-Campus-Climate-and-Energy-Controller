@@ -1,0 +1,99 @@
+SC01 Step 8 final check (Linux sandbox, run by Claude AI under the team leader's direction)
+Date (UTC): 2026-12-05 06:49:38
+Branch: step-8-final-demo   Commit checked: b99d256   (application code identical to 19e5d2c; see below)
+Working tree before check: 0 changed files
+
+$ git diff --stat 19e5d2c HEAD -- app src requirements.txt requirements-product-v1.txt data results notebooks
+(no output above = no change to code, data or saved results since the commit tested in Step 6)
+
+$ python --version
+Python 3.11.18
+
+$ python -m pip install -r requirements-product-v1.txt   (new virtual environment)
+completed without errors
+
+$ python -m pip check
+No broken requirements found.
+
+$ python -m pip list (direct dependencies)
+matplotlib                3.9.4
+numpy                     2.0.2
+pandas                    2.3.3
+streamlit                 1.50.0
+
+$ python -m unittest discover -s src -p "test_*.py"
+.2026-12-05 06:50:15.291 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-05 06:50:15.350 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-05 06:50:15.522 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.....
+----------------------------------------------------------------------
+Ran 95 tests in 6.657s
+
+OK
+
+$ python src/check_product_consistency.py   (temporary copy so tracked evidence is not overwritten)
+Python 3.11.18 | pandas 2.3.3 | numpy 2.0.2
+Part A  layer vs direct controllers : 45/45 match -> PASS
+Part B  layer vs saved Step 7 file  : 30000 comparisons, 30000 exact, 0 differ by <=0.01 cooling, 0 fan/action mismatches -> PASS
+Saved: results/product_v1/consistency_cases.csv, consistency_summary.json
+
+$ python -m streamlit run app/app.py --server.headless true --server.port 8611   (temporary copy)
+Health endpoint /_stcore/health returned: ok
+Root page HTTP status: 200
+(server stopped after the check)
+
+==================================================================
+SECOND RUN: Python 3.13 (same commit, new clone and virtual environment)
+==================================================================
+SC01 Step 8 final check (Linux sandbox, run by Claude AI under the team leader's direction)
+Date (UTC): 2026-12-05 06:50:38
+Branch: step-8-final-demo   Commit checked: b99d256   (application code identical to 19e5d2c; see below)
+Working tree before check: 0 changed files
+
+$ git diff --stat 19e5d2c HEAD -- app src requirements.txt requirements-product-v1.txt data results notebooks
+(no output above = no change to code, data or saved results since the commit tested in Step 6)
+
+$ python --version
+Python 3.13.18
+
+$ python -m pip install -r requirements-product-v1.txt   (new virtual environment)
+completed without errors
+
+$ python -m pip check
+No broken requirements found.
+
+$ python -m pip list (direct dependencies)
+matplotlib                3.9.4
+numpy                     2.0.2
+pandas                    2.3.3
+streamlit                 1.50.0
+
+$ python -m unittest discover -s src -p "test_*.py"
+.2026-12-05 06:50:59.229 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-05 06:50:59.280 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-05 06:50:59.406 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.....
+----------------------------------------------------------------------
+Ran 95 tests in 5.919s
+
+OK
+
+$ python src/check_product_consistency.py   (temporary copy so tracked evidence is not overwritten)
+Python 3.13.18 | pandas 2.3.3 | numpy 2.0.2
+Part A  layer vs direct controllers : 45/45 match -> PASS
+Part B  layer vs saved Step 7 file  : 30000 comparisons, 29999 exact, 1 differ by <=0.01 cooling, 0 fan/action mismatches -> PASS
+   rounding difference: SC07972/fuzzy: layer 85.62 vs saved 85.63
+Saved: results/product_v1/consistency_cases.csv, consistency_summary.json
+
+
+$ sha256sum (files that define the demonstrated version; computed on commit b99d256)
+4329259d59631ba01de78c0077593e3413a2e336b5f436780c5ada6ada5e0e05  app/app.py
+91b34c2251afded6e5e9e8ae7f8a6de49be73d88f928554eba05eb0dcd37b239  src/product_inference.py
+a178795b753837371eb1056ce552137168cc2b11e98ca4c713923abda5050894  src/fuzzy_controller.py
+c181582d9ac17da5714b5bd3271b391760d6cfac4b99369ea00bfa845fbf2ac6  src/baseline_controller.py
+18f2cb384567cd36ace0302b237709e2fccd048f8a26c9aa4854f6a13fa57d8e  results/step6/ga_best_params.json
+d321acc5ed0b3efc365db05d6f9c3eb9f51979ba59e44f9b21fee3f6fe0b0117  requirements.txt
+602628f7c29eab89898302fe063ac508ec05b660934b50f0ad1ccb66462e0253  requirements-product-v1.txt
+50a698b987f97d4d9ccb9171dd30760c17ff7e45eb3e8491d9735075ec0cfe76  presentation/project_presentation.pptx
+47c79393fb76fea2cdd6e7eb925707a79585410aeb950cfda56a9b7b95aa6113  presentation/project_presentation.pdf
+07fdcc17c09f63bc19fe4180965edb50735ebf74420affb86601b6dd7c5eb701  report/final_report.pdf

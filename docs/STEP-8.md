@@ -1,0 +1,121 @@
+# STEP-8: Final demonstration, handover and project showcase
+
+- Project: SC01 Intelligent Campus Climate and Energy Controller
+- Registered team name: **TEAM ALGORITHM**
+- Team leader: Vansh Sharma
+- Team members: Manshi Tiwari, Lakshya Sharma, Akash Dubey
+- Faculty guide: Bipul Shahi
+- University: Galgotias University
+- Repository: https://github.com/vansh-sharma01/SC01-Intelligent-Campus-Climate-and-Energy-Controller
+- Final branch: `step-8-final-demo` (created from `step-7-final-documentation`)
+- Tested commit: `b99d256`. The application code, data, saved results and pinned requirements are identical to commit `19e5d2c` (the code tested in Step 6; `git diff 19e5d2c HEAD` over `app`, `src`, `data`, `results`, `notebooks` and the requirements files is empty). The commit that adds this file is a later documentation-only commit with a different ID: `git log -1 --oneline -- docs/STEP-8.md`.
+- Nature of the project: a **synthetic simulation and recommendation tool**. It is not connected to real HVAC equipment. No energy savings, comfort improvement or real campus control have been measured or claimed.
+- Status: **Prepared for submission. No faculty feedback or approval has been received, and none is claimed.** Sections marked "To be recorded" are filled in only from what the team actually does and observes.
+
+## 1. Carried-over feedback
+
+Step 5, Step 6 and Step 7 feedback and the action taken on each item are in `docs/STEP-7.md` section 1 (rows 1 to 11). The Step 7 evaluation (Needs Revision 8.5/10) asked for the logo, the Step 5 feedback actions and a team rehearsal. The logo and the Step 5 actions are done there. The team rehearsal is recorded in section 3 of this file once it has taken place.
+
+## 2. Final checks (actual results)
+
+### 2.1 Linux sandbox, run by Claude AI under the team leader's direction
+
+Run on 5 December 2026 (UTC) from a fresh clone of the published branch `step-8-final-demo` at commit `b99d256` and a new virtual environment for each Python version. Full output, including file checksums: `docs/evidence/step8/final_checks_linux.txt`.
+
+| Check | Python 3.11.18 | Python 3.13.18 |
+|---|---|---|
+| `python -m pip install -r requirements-product-v1.txt` | Completed without errors | Completed without errors |
+| `python -m pip check` | No broken requirements found | No broken requirements found |
+| Direct dependencies | Streamlit 1.50.0, pandas 2.3.3, NumPy 2.0.2, Matplotlib 3.9.4 | same |
+| `python -m unittest discover -s src -p "test_*.py"` | Ran 95 tests, OK | Ran 95 tests, OK |
+| `python src/check_product_consistency.py` (temporary copy), interface layer vs direct controllers | 45/45 match | 45/45 match |
+| Same script, interface layer vs saved 10,000-scenario results (30,000 comparisons) | 30,000 exact; 0 fan or energy-action mismatches | 29,999 exact; 1 cooling value differs by 0.01 (scenario SC07972: 85.62 vs saved 85.63); 0 fan or energy-action mismatches |
+| `python -m streamlit run app/app.py --server.headless true` (temporary copy) | `/_stcore/health` returned `ok`; page returned HTTP 200 | not run |
+
+The one 0.01 difference is the documented Python-version rounding edge (`docs/STEP-5.md` section 14). The saved results were not edited to hide it. Browser interaction was last run on the same code in Step 7: 34/34 scripted browser rows passed (`docs/evidence/step7/browser/`). It was not repeated in Step 8.
+
+### 2.2 Team leader's Mac, final run
+
+**To be recorded.** Not yet run for Step 8. Commands to run from a clean checkout of `step-8-final-demo`:
+
+```
+git branch --show-current
+git rev-parse --short HEAD
+git status --short
+python --version
+python -m unittest discover -s src -p "test_*.py"
+```
+
+| Item | Observed |
+|---|---|
+| Python version | _to be recorded_ |
+| Commit (`git rev-parse --short HEAD`) | _to be recorded_ |
+| Tests: number run and result | _to be recorded_ |
+
+## 3. Demonstration record
+
+**Not yet held.** The table below lists the cases the team will show. The "Observed" column stays empty until the team has actually shown each case; nothing here is a result. Expected values come from `docs/STEP-6.md` and the Step 7 scripted run (`docs/evidence/step7/browser/browser_checks_log.json`).
+
+- Date of the demonstration: _to be recorded_
+- Code commit demonstrated: _to be recorded_
+- Where it was run (local Mac, or the public link): _to be recorded_
+- People present: _to be recorded_
+
+| # | Case | Steps | Expected | Observed | Status |
+|---|---|---|---|---|---|
+| D1 | Valid input and what the labels mean | Defaults (25 °C, 55 %, 50 people, medium tariff); choose "Compare all three controllers" | Baseline 50.00 % / medium / normal; Fuzzy 55.00 % / medium / normal; GA-optimised Fuzzy 31.41 % / medium / normal; "Simulation only" notice shown | _to be recorded_ | NOT RUN |
+| D2 | Invalid input | Change only the temperature to 46 | "Temperature: 46 °C is outside the valid range 18-45 °C."; no recommendation and no download button | _to be recorded_ | NOT RUN |
+| D3 | CSV download | Download the result of D1 and compare it with the screen | Documented header; 3 rows equal to the screen; notice present | _to be recorded_ | NOT RUN |
+| D4 | Comparison with the baseline | Explain the 10,000-scenario results (slides 5 and 6) | Mean cooling 62.23 % / 70.72 % / 47.60 % (baseline / fuzzy / GA-fuzzy); energy-action labels identical across the three | _to be recorded_ | NOT RUN |
+| D5 | One improvement and one remaining weakness | Each member, using the project's actual results | See the points in the report (sections 6 and 9); the weakness must name a real limit, such as no measured savings or comfort | _to be recorded_ | NOT RUN |
+
+Questions asked by reviewers or classmates and follow-up work: _to be recorded_.
+
+If a case fails, the observation, the fix and the retest are recorded here and the original failure is kept.
+
+## 4. Individual contributions and understanding
+
+Every member should be able to explain the complete workflow and the part they actually completed. A planned role is not finished work. Only facts that can be evidenced are written below; everything else stays "to be recorded".
+
+| Member | Completed work | Files or evidence | Part presented in the demo | One design decision | One failure or limit | Connection to the whole system |
+|---|---|---|---|---|---|---|
+| Vansh Sharma (Team Leader) | Carried out the project work as described in report section 12; directed the Step 6 testing; ran the Mac checks M01-M07 | `report/final_report.md` section 12; `docs/STEP-6.md` (M01-M07) | _to be recorded_ | _to be recorded_ | _to be recorded_ | _to be recorded_ |
+| Manshi Tiwari | No specific technical or documentation contribution has been recorded or independently evidenced for this submission | _to be recorded by the member_ | _to be recorded_ | _to be recorded_ | _to be recorded_ | _to be recorded_ |
+| Lakshya Sharma | No specific technical or documentation contribution has been recorded or independently evidenced for this submission | _to be recorded by the member_ | _to be recorded_ | _to be recorded_ | _to be recorded_ | _to be recorded_ |
+| Akash Dubey | No specific technical or documentation contribution has been recorded or independently evidenced for this submission | _to be recorded by the member_ | _to be recorded_ | _to be recorded_ | _to be recorded_ | _to be recorded_ |
+
+AI assistance (disclosed): Claude AI, under the team leader's direction, helped with the Product V1 implementation and its documentation (Step 5), the Step 6 test plan, scripts and Linux runs, the final report, README and presentation updates, and the Step 7 and Step 8 fresh-environment checks. The checks above in section 2.1 were run by Claude AI, not by a team member by hand.
+
+## 5. Project showcase (LinkedIn)
+
+- Post URL: _to be added after the post is published_
+- Audience: Anyone
+- Post contains the public GitHub link to the final branch, the project description, an image, the team credits and the clickable mentions of the faculty guide (Bipul Shahi) and Galgotias University: _to be confirmed after publishing_
+
+## 6. Handover
+
+| Item | Location on branch `step-8-final-demo` |
+|---|---|
+| Final report | `report/final_report.md`, `report/final_report.pdf` |
+| Presentation (8 slides, with the Galgotias University logo) | `presentation/project_presentation.pptx`, `presentation/project_presentation.pdf` |
+| Run instructions | `README.md` ("Quick Start for Reviewers") |
+| Application and controllers | `app/app.py`, `src/` |
+| Saved GA-tuned parameters used by the app | `results/step6/ga_best_params.json` |
+| Pinned environment | `requirements.txt`, `requirements-product-v1.txt` (Streamlit 1.50.0) |
+| Test evidence | `docs/STEP-6.md`, `docs/evidence/step6/`, `docs/evidence/step7/`, `docs/evidence/step8/final_checks_linux.txt` |
+| Earlier records | `docs/STEP-5.md`, `docs/STEP-7.md` |
+| Earlier 13-slide deck, kept for reference only | `docs/SC01_Final_Presentation_Updated.pptx` |
+
+Public interface link for the portal: _to be added_ (the existing public Streamlit link runs the earlier dashboard from `step-6-evaluation`, not Product V1).
+
+## 7. Known limitations (kept open)
+
+- Synthetic data only. No measured electricity savings, comfort results, live sensors or real HVAC control.
+- Mean cooling is a control-output value, not measured energy consumption. GA-fuzzy's lower mean cooling (47.60 %) is not evidence of savings.
+- Python-version rounding edge: one of 30,000 saved-result comparisons differs by 0.01 on Python 3.13 (scenario SC07972).
+- `src/validate_data.py` accepts humidity 0-100 %; Product V1 enforces 20-100 %.
+- The output `save` is defined but never produced; the energy action is `normal` or `avoid_peak`.
+- The baseline ignores occupancy except when it is 0.
+- The public Streamlit link runs the earlier dashboard unless a Product V1 app is deployed and recorded in section 6.
+- Three of the four members have no recorded contribution in the report; see section 4.
+- No faculty feedback has been received for Step 8.
