@@ -35,6 +35,7 @@ Other open issues, recorded in `docs/STEP-5.md` section 14: (a) one fuzzy coolin
 | `README.md` ("Quick Start for Reviewers") | Environment, install, launch, example input and expected output, tests, evidence paths |
 | `docs/STEP-6.md`, `docs/evidence/step6/` | Step 6 test plan, results, failures, fixes and evidence |
 | `docs/evidence/step7/fresh_check_linux.txt` | Fresh-environment check recorded for this step |
+| `docs/evidence/step7/browser/`, `terminal-browser-checks.txt`, `terminal-csv-comparison.txt` | Scripted browser re-run on the Step 7 code (screenshots, JSON log, downloaded CSVs, terminal output) |
 | `docs/SC01_Final_Presentation_Updated.pptx` | Earlier 13-slide deck, kept for reference; the 8-slide deck above is the one to submit |
 
 ## 3. Fresh-environment check (actual results)
@@ -51,16 +52,30 @@ Run by Claude AI on a Linux sandbox, under the team leader's direction, from a f
 | `python src/check_product_consistency.py` (temporary copy) | 45/45 interface vs direct controller matches; 30,000/30,000 saved-prediction matches (0 fan or energy-action mismatches) |
 | `python -m streamlit run app/app.py --server.headless true` (temporary copy) | `/_stcore/health` returned `ok`; page returned HTTP 200 |
 
-Not repeated in Step 7: browser interaction (the NORMAL comparison, temperature 46 error, CSV download) and the Mac run. Those results are the Step 6 results in `docs/STEP-6.md` (N04, I01, N05 and M01-M07).
+| Scripted browser re-run in real Chrome (`src/run_step6_browser_checks.py`; Chrome for Testing 153.0.8010.12, Playwright 1.63.0) | 34/34 rows PASS (launch, normal use, boundaries, invalid inputs); `docs/evidence/step7/browser/browser_checks_log.json`, `terminal-browser-checks.txt` |
+| Downloaded CSVs from that run vs `results/step6_testing/reference_predictions.csv` | 10 files, 30 rows, all match (fan level and energy action exactly; cooling within 0.01); `terminal-csv-comparison.txt` |
 
-## 4. Rehearsal record
+The browser re-run is a scripted run by Claude AI, not a person clicking by hand. Not repeated in Step 7: the Mac run (the Mac results are M01-M07 in `docs/STEP-6.md`).
 
-**NOT RUN.** No rehearsal has been recorded yet. The team should rehearse once on a real machine and fill in the observed column below before submitting, keeping the wording factual.
+## 4. Demonstration readings and rehearsal record
+
+### 4.1 Readings taken from the running app (scripted browser run, Linux, real Chrome)
+
+These are actual observations from the re-run in section 3 (`docs/evidence/step7/browser/browser_checks_log.json`). They are not a rehearsal by a team member.
 
 | Case | Steps | Expected (from Step 6) | Observed | Status |
 |---|---|---|---|---|
-| Normal use | Defaults (25 °C, 55 %, 50 people, medium); Compare all three controllers | Baseline 50.00 % / medium / normal; Fuzzy 55.00 % / medium / normal; GA-optimised Fuzzy 31.41 % / medium / normal; "Simulation only" notice | _not recorded_ | NOT RUN |
-| Invalid input | Temperature 46 | "Temperature: 46 °C is outside the valid range 18-45 °C." and no recommendation | _not recorded_ | NOT RUN |
+| Normal use (N04) | Defaults (25 °C, 55 %, 50 people, medium); Compare all three controllers | Baseline 50.00 % / medium / normal; Fuzzy 55.00 % / medium / normal; GA-optimised Fuzzy 31.41 % / medium / normal | Baseline 50.00 % / Medium / Normal; Fuzzy 55.00 % / Medium / Normal; GA-optimised Fuzzy 31.41 % / Medium / Normal; download button shown; no traceback | PASS |
+| CSV download (N05) | Download the result | Documented header; 3 rows equal to the screen; notice present | Header as documented; controllers baseline, fuzzy, ga_fuzzy; cooling in file 50.00 / 55.00 / 31.41 equals the screen; notice present | PASS |
+| Invalid input (I01) | Temperature 46 | "Temperature: 46 °C is outside the valid range 18-45 °C." and no recommendation | Message shown exactly as expected; no result, no download button, no traceback | PASS |
+| Stale result cleared (I17) | Valid result, then temperature 46 | Old result removed | After the invalid submit no metrics and no download button were shown | PASS |
+
+### 4.2 Team rehearsal by a person (presenting the slides and explaining limits)
+
+**NOT RUN.** Nobody on the team has recorded a spoken rehearsal yet. The two items below cannot be observed by a script.
+
+| Case | Steps | Expected | Observed | Status |
+|---|---|---|---|---|
 | Baseline comparison | Explain the 10,000-scenario results (slides 5-6) | Mean cooling 62.23 % / 70.72 % / 47.60 %; energy-action labels identical | _not recorded_ | NOT RUN |
 | Limitation | Explain what is not shown | No measured savings or comfort; synthetic data only | _not recorded_ | NOT RUN |
 
@@ -76,7 +91,7 @@ These statements repeat report section 12 and add no new claims.
 
 ## 6. Remaining limitations and actions
 
-- The Step 5 feedback row (table above) and the rehearsal observations (section 4) are not filled in.
+- The Step 5 feedback row (section 1) and the spoken rehearsal (section 4.2) are not filled in.
 - The public Streamlit link runs the earlier dashboard, not Product V1. The report, README and presentation say so.
 - Mac M04-M07 are written notes, not screenshots.
 - Each member's ability to explain the whole workflow has not been assessed in this record.

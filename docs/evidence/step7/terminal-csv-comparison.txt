@@ -1,0 +1,5 @@
+SC01 Step 7 - downloaded CSVs from the browser re-run compared with the reference (Linux sandbox)
+Command: python src/compare_step6_predictions.py --reference results/step6_testing/reference_predictions.csv docs/evidence/step7/browser/downloads/*.csv
+
+Files compared: 10; rows compared: 30; cooling tolerance: +/-0.01
+PASS: every downloaded row matches the reference (fan level and energy action exactly, cooling within tolerance).
