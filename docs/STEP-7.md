@@ -28,7 +28,7 @@ Status values: **Closed** (done, with evidence), **Open** (limitation that remai
 | 8 | Step 6 | Results concern a simulated controller, not measured comfort or electricity savings | Stated throughout; cannot be closed without real building data | **Open** |
 | 9 | Step 6 | Late deduction of 1 mark (submitted 23 Nov 2026, due 22 Nov 2026) | Nothing further can be done | Recorded |
 | 10 | Step 7 evaluation (Needs Revision 8.5/10; first submission on time, no late deduction) | Add the university logo to the deck | The Galgotias University logo is on all 8 slides of `presentation/project_presentation.pptx` and `.pdf` (large on slide 1, small in the top-right corner of slides 2-8). The deck is still 8 slides and the slide text is unchanged | Closed |
-| 11 | Step 7 evaluation | Complete a team rehearsal; each member explains their own work | Not yet recorded; see section 4.2 | **Open** |
+| 11 | Step 7 evaluation | Complete a team rehearsal; each member explains their own work | Attendance reported by the team leader (local session, 29 November 2026, all four present, not independently evidenced); no individual explanations provided; see section 4.2 | **Partly done: explanations not recorded** |
 
 Other open issues, recorded in `docs/STEP-5.md` section 14: (a) one fuzzy cooling value (scenario SC07972) is 85.62 instead of 85.63 on Python 3.12+; (b) `src/validate_data.py` accepts humidity 0-100 while Product V1 enforces 20-100; (c) `save` is never produced; (d) the baseline ignores occupancy except when it is 0; (e) the public Streamlit link runs the earlier dashboard from `step-6-evaluation`, not Product V1.
 
@@ -78,12 +78,12 @@ These are actual observations from the re-run in section 3 (`docs/evidence/step7
 
 ### 4.2 Team rehearsal by a person (presenting the slides and explaining limits)
 
-**NOT RUN.** Nobody on the team has recorded a spoken rehearsal yet. The two items below cannot be observed by a script.
+**Reported by the team leader on 5 December 2026; not independently evidenced.** The team leader recalls a local session on 29 November 2026 at about 2 p.m. with all four members present, in which the team leader presented an improvement and a weakness of the project. No meeting record, message or screenshot has been supplied to confirm the date. The observed results and each member's own explanation of their work were not provided, so they are not recorded here and the two cases below stay NOT RECORDED.
 
 | Case | Steps | Expected | Observed | Status |
 |---|---|---|---|---|
-| Baseline comparison | Explain the 10,000-scenario results (slides 5-6) | Mean cooling 62.23 % / 70.72 % / 47.60 %; energy-action labels identical | _not recorded_ | NOT RUN |
-| Limitation | Explain what is not shown | No measured savings or comfort; synthetic data only | _not recorded_ | NOT RUN |
+| Baseline comparison | Explain the 10,000-scenario results (slides 5-6) | Mean cooling 62.23 % / 70.72 % / 47.60 %; energy-action labels identical | _not provided_ | NOT RECORDED |
+| Limitation | Explain what is not shown | No measured savings or comfort; synthetic data only | _not provided_ | NOT RECORDED |
 
 ## 5. Contributions
 
@@ -95,9 +95,20 @@ These statements repeat report section 12 and add no new claims.
 | Manshi Tiwari, Lakshya Sharma, Akash Dubey | No specific technical or documentation contribution was recorded or could be independently evidenced for this submission |
 | Claude AI (disclosed AI assistance) | Under the team leader's direction: Product V1 implementation and documentation (Step 5), Step 6 test plan, scripts and Linux runs, the final report, README and presentation updates, and the Step 7 fresh-environment check. Review and verification of results remained with the team leader |
 
+### 5.1 Explanation responsibilities (stated by the team leader on 5 December 2026)
+
+These are the responsibilities the team leader gave for explaining the project in the demonstration and viva. They are responsibilities for understanding and explaining the project. They are not records of implementation or documentation work, and none has been independently evidenced. Where the table says "not provided", no statement was given.
+
+| Member | Stated responsibilities |
+| --- | --- |
+| Vansh Sharma | Overall project development and implementation; implementation of the three controllers; integration of the genetic algorithm and fuzzy logic; overall project documentation. AI assistance is disclosed separately. |
+| Manshi Tiwari | _not provided_ |
+| Lakshya Sharma | Understanding the project inputs and outputs; working with the simulation scenarios and data; comparing the results of the three controllers; explaining the cooling percentage and fan-level results. |
+| Akash Dubey | Understanding the Streamlit dashboard; explaining the application features; understanding input validation and CSV export. |
+
 ## 6. Remaining limitations and actions
 
-- The spoken rehearsal by team members (section 4.2) has not yet been recorded.
+- The rehearsal (section 4.2) is recorded only as reported by the team leader. The individual explanations by Manshi Tiwari, Lakshya Sharma and Akash Dubey were not provided and are not recorded.
 - The public Streamlit link runs the earlier dashboard, not Product V1. The report, README and presentation say so.
 - Mac M04-M07 are written notes, not screenshots.
 - Each member's ability to explain the whole workflow has not been assessed in this record.

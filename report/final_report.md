@@ -417,4 +417,13 @@ The project was completed under the leadership and primary implementation respon
 
 **Contribution Statement:** The project implementation, technical development, testing, evaluation, and final documentation were primarily completed independently by the team leader. The contribution details above represent the actual participation recorded during the project.
 
+**Explanation responsibilities (stated by the team leader on 5 December 2026):** These are the responsibilities the team leader gave for explaining the project in the demonstration and viva. They are responsibilities for understanding and explaining the project. They are not records of implementation or documentation work, and none has been independently evidenced. They do not change the contribution record above. Where the table says "not provided", no statement was given.
+
+| Member | Stated responsibilities |
+| --- | --- |
+| Vansh Sharma | Overall project development and implementation; implementation of the three controllers; integration of the genetic algorithm and fuzzy logic; overall project documentation. AI assistance is disclosed separately. |
+| Manshi Tiwari | _not provided_ |
+| Lakshya Sharma | Understanding the project inputs and outputs; working with the simulation scenarios and data; comparing the results of the three controllers; explaining the cooling percentage and fan-level results. |
+| Akash Dubey | Understanding the Streamlit dashboard; explaining the application features; understanding input validation and CSV export. |
+
 **AI Assistance Disclosure:** Claude, an AI assistant developed by Anthropic, was used under the team leader's direction for the Product V1 work (Step 5) and the Step 6 testing work. It assisted with implementing and documenting Product V1, preparing the Step 6 test plan, test scripts and unit tests, running the scripted Linux and browser checks, and drafting the Step 6 documentation and the final report and presentation updates. The Mac checks recorded in `docs/STEP-6.md` (M01–M07) were run by the team leader. Project decisions, review of the code and results, and verification of the recorded evidence remained under the team leader's direction. This disclosure covers only the work listed here; it is not a contribution by any team member and does not change the individual contributions in the table above, and where those contributions describe work carried out independently by the team leader, that means without contributions from other team members, not without the AI assistance disclosed here.
