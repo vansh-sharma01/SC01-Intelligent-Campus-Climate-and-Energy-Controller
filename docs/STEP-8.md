@@ -36,21 +36,17 @@ The one 0.01 difference is the documented Python-version rounding edge (`docs/ST
 
 ### 2.2 Team leader's Mac, final run
 
-**To be recorded.** Not yet run for Step 8. Commands to run from a clean checkout of `step-8-final-demo`:
-
-```
-git branch --show-current
-git rev-parse --short HEAD
-git status --short
-python --version
-python -m unittest discover -s src -p "test_*.py"
-```
+Run by the team leader on 5 December 2026 (about 13:33 IST) from the project folder on branch `step-8-final-demo`. The terminal output is saved unchanged in `docs/evidence/step8/terminal-mac-final-check.txt`.
 
 | Item | Observed |
 |---|---|
-| Python version | _to be recorded_ |
-| Commit (`git rev-parse --short HEAD`) | _to be recorded_ |
-| Tests: number run and result | _to be recorded_ |
+| Branch (`git branch --show-current`) | `step-8-final-demo` |
+| Commit (`git rev-parse --short HEAD`) | `c4d4cf0` (the Step 8 documentation commit; the application code is identical to `19e5d2c`, see the header) |
+| Working tree (`git status --short`) | No output, so no uncommitted changes |
+| Python version | 3.9.6 |
+| `python -m unittest discover -s src -p "test_*.py"` | Ran 95 tests in 4.984 s, OK |
+
+The tests also print rule-coverage tables (the number of times each of the 11 rules fired) and two notes about inputs at the temperature boundary; these are normal test output. The Streamlit "missing ScriptRunContext" lines are warnings that appear when the tests import the app outside a running server. This run did not repeat the saved-result comparison or the browser checks; those are in section 2.1 and in `docs/STEP-6.md` (Mac checks M01-M07).
 
 ## 3. Demonstration record
 
