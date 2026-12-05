@@ -18,7 +18,11 @@ Status values: **Closed** (done, with evidence), **Open** (limitation that remai
 | 2 | Steps 1-4 | Boundary and invalid-input testing | Input validation in `src/product_inference.py`; 95 unit tests; 72 scripted checks including boundary and invalid cases: `docs/STEP-6.md`, `docs/evidence/step6/` | Closed |
 | 3 | Steps 1-4 | Independently justified comfort and energy measures, or a validated simulation | Not done. The outputs are simulated control recommendations; this is stated as a limitation in the report (sections 6, 9), the README and the presentation | **Open** |
 | 4 | Steps 1-4 | Document team contributions and update the report | Report section 12 lists only contributions that can be substantiated; AI assistance is disclosed in the report and in `docs/STEP-5.md` and `docs/STEP-6.md` | Closed |
-| 5 | Step 5 portal feedback | Not available to the author of this record | **The team should add the Step 5 feedback and its actions here before submitting.** | **To add** |
+| 5a | Step 5 (Accepted 8/10; content 9/10) | The portal branch field contained a folder path. Use `step-5-product-v1` | The Product V1 code is on the branch `step-5-product-v1` (commit `c06d85b`), as `docs/STEP-5.md` and `docs/STEP-6.md` record. The branch name is now stated in this file, in the README and in the report. The portal field of the earlier Step 5 submission is not part of the repository and cannot be changed from it | Closed in the repository; the original portal entry is **Recorded** |
+| 5b | Step 5 | Retain the pinned setup and the actual evidence | `requirements.txt` pins `streamlit==1.50.0`; `requirements-product-v1.txt` includes it. Step 5 evidence is kept unchanged in `docs/evidence/step5/` and Step 6 evidence in `docs/evidence/step6/` | Closed |
+| 5c | Step 5 | Keep the documented Python rounding tolerance, the humidity-range difference and the simulation limits clear | Rounding: scenario SC07972 gives cooling 85.63 on Python 3.11 and 3.9 and 85.62 on Python 3.13, 1 of 30,000 comparisons (`docs/STEP-5.md` section 14, report section 8). Humidity: the batch validator accepts 0-100 % while Product V1 enforces 20-100 % (report section 3, README). Simulation limits: the app shows a "Simulation only" notice and the limits are in the report, README and slides | Closed (the two differences remain **open limitations**, listed below) |
+| 5d | Step 5 | Submit Step 6 separately when ready | Step 6 was submitted separately on branch `step-6-testing` and accepted (8.5/10) | Closed |
+| 5e | Step 5 | Late deduction of 1 mark (first submitted 23 Nov 2026, due 08 Nov 2026; content grade 9/10) | Nothing further can be done | Recorded |
 | 6 | Step 6 (Accepted 8.5/10; content 9.5/10) | Retain the failure and retest records | Kept unchanged: `docs/evidence/step6/*_BEFORE_FIX*`, `terminal-browser-checks-BEFORE_FIX.txt`, `terminal-resource-tests-BEFORE_FIX.txt`, `terminal-fix-regression-tests.txt`; report section 8.5 | Closed |
 | 7 | Step 6 | Proceed to the final report | `report/final_report.md` updated with Product V1 and Step 6 results; `report/final_report.pdf`; 8-slide `presentation/project_presentation.pptx` and `.pdf` | Closed |
 | 8 | Step 6 | Results concern a simulated controller, not measured comfort or electricity savings | Stated throughout; cannot be closed without real building data | **Open** |
@@ -91,7 +95,7 @@ These statements repeat report section 12 and add no new claims.
 
 ## 6. Remaining limitations and actions
 
-- The Step 5 feedback row (section 1) and the spoken rehearsal (section 4.2) are not filled in.
+- The spoken rehearsal by team members (section 4.2) has not yet been recorded.
 - The public Streamlit link runs the earlier dashboard, not Product V1. The report, README and presentation say so.
 - Mac M04-M07 are written notes, not screenshots.
 - Each member's ability to explain the whole workflow has not been assessed in this record.
