@@ -27,6 +27,8 @@ Status values: **Closed** (done, with evidence), **Open** (limitation that remai
 | 7 | Step 6 | Proceed to the final report | `report/final_report.md` updated with Product V1 and Step 6 results; `report/final_report.pdf`; 8-slide `presentation/project_presentation.pptx` and `.pdf` | Closed |
 | 8 | Step 6 | Results concern a simulated controller, not measured comfort or electricity savings | Stated throughout; cannot be closed without real building data | **Open** |
 | 9 | Step 6 | Late deduction of 1 mark (submitted 23 Nov 2026, due 22 Nov 2026) | Nothing further can be done | Recorded |
+| 10 | Step 7 evaluation (Needs Revision 8.5/10; first submission on time, no late deduction) | Add the university logo to the deck | The Galgotias University logo is on all 8 slides of `presentation/project_presentation.pptx` and `.pdf` (large on slide 1, small in the top-right corner of slides 2-8). The deck is still 8 slides and the slide text is unchanged | Closed |
+| 11 | Step 7 evaluation | Complete a team rehearsal; each member explains their own work | Not yet recorded; see section 4.2 | **Open** |
 
 Other open issues, recorded in `docs/STEP-5.md` section 14: (a) one fuzzy cooling value (scenario SC07972) is 85.62 instead of 85.63 on Python 3.12+; (b) `src/validate_data.py` accepts humidity 0-100 while Product V1 enforces 20-100; (c) `save` is never produced; (d) the baseline ignores occupancy except when it is 0; (e) the public Streamlit link runs the earlier dashboard from `step-6-evaluation`, not Product V1.
 
@@ -35,7 +37,7 @@ Other open issues, recorded in `docs/STEP-5.md` section 14: (a) one fuzzy coolin
 | File | Purpose |
 |---|---|
 | `report/final_report.md` and `report/final_report.pdf` | Final technical report |
-| `presentation/project_presentation.pptx` and `.pdf` | 8-slide presentation (slides: title, problem, data and inputs/outputs, method, mean cooling, fan levels, app and tests, conclusion and contributions) |
+| `presentation/project_presentation.pptx` and `.pdf` | 8-slide presentation with the Galgotias University logo (slides: title, problem, data and inputs/outputs, method, mean cooling, fan levels, app and tests, conclusion and contributions) |
 | `README.md` ("Quick Start for Reviewers") | Environment, install, launch, example input and expected output, tests, evidence paths |
 | `docs/STEP-6.md`, `docs/evidence/step6/` | Step 6 test plan, results, failures, fixes and evidence |
 | `docs/evidence/step7/fresh_check_linux.txt` | Fresh-environment check recorded for this step |
