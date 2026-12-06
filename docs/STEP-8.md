@@ -95,7 +95,7 @@ AI assistance (disclosed): Claude AI, under the team leader's direction, helped 
 
 ## 5. Project showcase (LinkedIn)
 
-- Post URL: https://lnkd.in/p/geCHevBd (provided by the team leader on 6 December 2026; Claude could not open the page, so it has not been checked by Claude)
+- Post URL: https://www.linkedin.com/feed/update/urn:li:activity:7535064394989293568/ (short link: https://lnkd.in/p/geCHevBd). Provided by the team leader on 6 December 2026; Claude could not open the page, so it has not been checked by Claude
 - Audience: Anyone
 - Post contains the public GitHub link to the final branch, the project description, an image, the team credits and the clickable mentions of the faculty guide (Bipul Shahi) and Galgotias University: as published by the team leader; the page content was not independently checked, so reviewers should open the post URL above
 
